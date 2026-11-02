@@ -1,0 +1,42 @@
+# ==============================================================================
+# Dependencies for nl2sql-all-schema-llamaindex
+# Covers all-schema-query.py and all-schema-chat.py
+# Python 3.10 or newer is recommended.
+# Versions are left unpinned. If pip reports a resolver conflict, install into a
+# clean virtual environment with a single "pip install -r requirements.txt".
+# No vector database and no embedding model are used, so there is no ChromaDB
+# or embedding integration in this file.
+# ==============================================================================
+
+# --- LlamaIndex core (Settings, SQLDatabase, NLSQLTableQueryEngine,
+#     CondenseQuestionChatEngine, Memory, callbacks)
+# The chat script uses llama_index.core.memory.Memory, so keep this package recent.
+llama-index-core
+
+# --- LlamaIndex integration imported directly by the scripts (LLM through LiteLLM)
+llama-index-llms-litellm
+
+# --- LLM routing and cost tracking (Gemini calls, fallbacks, completion_cost)
+litellm
+
+# --- Token counting (cl100k_base encoder used by TokenCountingHandler)
+tiktoken
+
+# --- Tracing with Arize Phoenix (phoenix.otel.register and the LlamaIndex instrumentor)
+arize-phoenix-otel
+openinference-instrumentation-llama-index
+
+# --- SQL database access (create_engine, inspect, SQLDatabase)
+sqlalchemy
+# Synchronous PostgreSQL driver for DATABASE_URL (postgresql://...)
+# Not needed if you only use the SQLite option (sqlite:///dresses.db)
+psycopg2-binary
+# Async PostgreSQL driver for the chat memory (ASYNCPG_DATABASE_URL)
+# Needed by all-schema-chat.py only. The query script does not use it.
+asyncpg
+
+# --- Utilities
+# Loads the .env file
+python-dotenv
+# Allows asyncio.run() to work inside already running event loops (CLI and Jupyter)
+nest-asyncio
