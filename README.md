@@ -43,7 +43,7 @@ This repository uses `NLSQLTableQueryEngine`. LlamaIndex also offers `SQLTableRe
 * 🪶 **No vector database and no embeddings.** The scripts need only Gemini, Phoenix, and a database. There is no vector database account, no embedding model, and no index to rebuild.
 * 🔄 **Always up to date.** The table list is read at every start, so a new table or an edited description takes effect on the next run.
 * 💬 **Two modes.** A single-turn script, and a multi-turn script whose chat history is stored in PostgreSQL.
-* 🔁 **Model fallback.** LiteLLM calls `gemini/gemini-3.6-flash` first, retries twice, and falls back to `gemini/gemini-3.6-flash`.
+* 🔁 **Model fallback.** LiteLLM calls `gemini/gemini-3.5-flash` first, retries twice, and falls back to `gemini/gemini-3.6-flash`.
 * 🔍 **Transparent answers.** Every answer is printed together with the generated SQL and the raw rows the database returned.
 * 📊 **Token and cost tracking.** Token counts come from LlamaIndex's callback handler, and the cost is estimated per question from the LLM responses.
 * 🛰️ **Phoenix tracing.** Each script sends its traces to its own Phoenix project, so every step of a run can be inspected.
@@ -111,7 +111,7 @@ If NL-to-SQL or LlamaIndex is new to you, this table explains the terms used in 
 | :--- | :--- | :--- |
 | **Orchestration** | LlamaIndex core (`Settings`, `SQLDatabase`) | Global configuration and database access |
 | **Query engines** | `NLSQLTableQueryEngine`, `CondenseQuestionChatEngine` | SQL generation over all tables, and conversation handling |
-| **LLM** | LiteLLM with `gemini/gemini-3.6-flash` (fallback `gemini/gemini-3.6-flash`) | SQL writing, question rewriting, and answer synthesis |
+| **LLM** | LiteLLM with `gemini/gemini-3.5-flash` (fallback `gemini/gemini-3.6-flash`) | SQL writing, question rewriting, and answer synthesis |
 | **Database** | PostgreSQL or SQLite through SQLAlchemy. The sample is the SQLite file `dresses.db` | Holds the data and receives the generated SQL |
 | **Conversation memory** | `Memory` + AsyncPG (PostgreSQL) | Chat history across runs (chat script only) |
 | **Observability** | Arize Phoenix (`phoenix.otel`, OpenInference LlamaIndex instrumentor) | Traces of every run |
@@ -127,7 +127,7 @@ Every tunable value lives directly in the scripts. Where the two scripts differ,
 | Setting | Value | Effect |
 | :--- | :--- | :--- |
 | **Required environment variables** | Query: `GOOGLE_API_KEY`, `PHOENIX_API_KEY`, `DATABASE_URL`. Chat: the same three plus `ASYNCPG_DATABASE_URL` | The script stops at startup if any of them is missing |
-| **LLM** | `gemini/gemini-3.6-flash`, `temperature=0.3` | The model that writes the SQL and the answer, and its randomness |
+| **LLM** | `gemini/gemini-3.5-flash`, `temperature=0.3` | The model that writes the SQL and the answer, and its randomness |
 | **LLM reliability** | `num_retries=2`, `fallbacks=["gemini/gemini-3.6-flash"]`, `drop_params=True` | Retries a failed call twice, then switches to the fallback model |
 | **Embedding model** | None, disabled in the code | There is no vector search, so nothing is embedded |
 | **Chunking** | None, disabled in the code | There are no documents to split |
